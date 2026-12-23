@@ -1,0 +1,230 @@
+/* Fonts with google fonts */
+@import url("https://fonts.googleapis.com/css2?family=Bebas+Neue&display=swap");
+@import url("https://fonts.googleapis.com/css2?family=Roboto:ital,wght@0,100..900;1,100..900&display=swap");
+
+:root {
+  --header-font-family: "Bebas Neue", sans-serif;
+  --text-font-family: "Roboto", sans-serif;
+
+  --text-size-base: 1.2rem;
+  --text-size-lg: 1.5rem;
+  --text-size-xl: 1.7rem;
+  --text-size-xxl: 2.5rem;
+
+  /* Fondos y superficies principales */
+  --bg-page-outer: #3a424d; /* Fondo oscuro exterior de la ventana/pantalla */
+  --bg-board: #ffffff; /* Fondo blanco principal del tablero */
+  --bg-header: #f7f8fa; /* Fondo gris muy claro de la barra superior */
+  --border-subtle: #e5e8ec; /* Líneas divisorias y bordes suaves */
+
+  /* Tablero: Tu Flota (Your Fleet) */
+  --fleet-header-bg: #ff004d; /* Rojo/fucsia vibrante del encabezado y aciertos */
+  --fleet-cell-bg: #e1f1fd; /* Azul cielo muy claro de las celdas del agua */
+  --fleet-miss-dot: #4ea8de; /* Azul medio de los disparos fallidos en tu tablero */
+  --fleet-ship-body: #b8bec8; /* Gris azulado del cuerpo de tus barcos */
+  --fleet-ship-slot: #9ca3af; /* Gris más oscuro de los puntos internos del barco */
+
+  /* Tablero: Oponente (Opponent) */
+  --opponent-header-bg: #6b768c; /* Gris pizarra del encabezado "OPPONENT" */
+  --opponent-cell-bg: #eff1f3; /* Gris muy claro de las celdas ocultas del enemigo */
+  --opponent-miss-dot: #868e96; /* Gris medio de los disparos fallidos al enemigo */
+  --opponent-hit-dot: #ff004d; /* Rojo/fucsia de los impactos acertados (y barcos hundidos en Graveyard) */
+
+  /* Tipografía e iconos */
+  --text-primary: #212529; /* Negro/gris oscuro para títulos ("BATTLESHIP") y lista activa */
+  --text-secondary: #6c757d; /* Gris medio para coordenadas (A-J, 1-10) y etiquetas */
+  --text-on-accent: #ffffff; /* Blanco para el texto dentro de los banners */
+
+  --border-style: 2px solid var(--border-subtle);
+  --border-radius: 5px;
+
+  --transition-time: 0.3s;
+}
+
+/* default styles */
+
+h1,
+h2,
+h3,
+h4 {
+  font-family: var(--header-font-family);
+  letter-spacing: 0.1em;
+}
+
+h1 {
+  font-size: var(--text-size-xxl);
+}
+h2 {
+  font-size: var(--text-size-xl);
+}
+h3 {
+  font-size: var(--text-size-lg);
+}
+
+h4 {
+  font-size: var(--text-size-base);
+}
+
+body {
+  font-family: var(--text-font-family);
+}
+
+/* header style */
+header {
+  background-color: var(--bg-header);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 1em;
+  border-bottom: var(--border-style);
+}
+
+main {
+  display: flex;
+  padding: 2em 1em;
+  gap: 2em;
+}
+
+main > div {
+  flex: 1;
+}
+
+.board-separator {
+  flex: 0;
+  border-left: var(--border-style);
+}
+
+/* board styles */
+.gameboard {
+  display: flex;
+  flex-direction: column;
+  gap: 2em;
+  padding: 0 3em;
+}
+
+.gameboard h2 {
+  border-radius: var(--border-radius);
+  text-align: center;
+  padding: 0.1em;
+
+  --_bg-color: var(--fleet-ship-body);
+  --_text-color: var(--text-on-accent);
+
+  background-color: var(--_bg-color);
+  color: var(--_text-color);
+}
+
+/* board style */
+.board {
+  display: grid;
+  grid-template-columns: repeat(11, 1fr);
+  grid-template-rows: repeat(11, 1fr);
+  gap: 0.2em;
+  width: 100%;
+  aspect-ratio: 1/1;
+}
+
+.board span {
+  font-size: var(--text-size-lg);
+  font-weight: bold;
+  color: var(--text-secondary);
+}
+
+.column-letters {
+  display: grid;
+  grid-template-columns: subgrid;
+  grid-column: 1 / 12;
+  justify-items: center;
+  align-items: center;
+}
+
+.row-numbers {
+  display: grid;
+  grid-row: 2 / 12;
+  grid-template-rows: subgrid;
+  justify-items: center;
+  align-items: center;
+}
+
+.board-tiles {
+  display: grid;
+  grid-template-columns: subgrid;
+  grid-template-rows: subgrid;
+  grid-column: 2/ 12;
+  grid-row: 2/12;
+}
+
+.board-tiles > .tile {
+  --_bg-color: var(--border-subtle);
+  --_bg-color-on-hover: var(--opponent-miss-dot);
+  border-radius: var(--border-radius);
+  background-color: var(--_bg-color);
+  transition: var(--transition-time);
+}
+
+.tile:hover {
+  background-color: var(--_bg-color-on-hover);
+  cursor: pointer;
+}
+/* shipyard styles */
+
+.shipyard {
+  display: flex;
+  padding-left: 0.5em;
+}
+
+.shipyard h3 {
+  writing-mode: sideways-lr;
+  color: var(--text-secondary);
+  letter-spacing: 0.3em;
+}
+
+.ships {
+  flex: 1;
+  display: grid;
+  grid-template-columns: repeat(10, 1fr);
+  grid-template-rows: repeat(2, 1fr);
+  gap: 0.5em;
+}
+
+/* ship graveyard */
+.ships-graveyard ul {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.5em 2em;
+  flex: 1;
+  padding: 0 1em;
+}
+
+.ships-graveyard ul li {
+  list-style: none;
+  color: var(--text-primary);
+  font-weight: 500;
+  font-size: var(--text-size-base);
+}
+
+/* ship styles */
+.ship {
+  border-radius: var(--border-radius);
+  background-color: var(--fleet-ship-body);
+}
+
+#carrier {
+  grid-column: span 5;
+}
+
+#battleship {
+  grid-column: span 4;
+}
+
+#cruiser {
+  grid-column: span 3;
+}
+
+#submarine {
+  grid-column: span 3;
+}
+
+#destroyer {
+  grid-column: span 2;
+}
