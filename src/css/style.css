@@ -160,6 +160,9 @@ main > div {
   border-radius: var(--border-radius);
   background-color: var(--_bg-color);
   transition: var(--transition-time);
+  display: flex;
+  justify-content: center;
+  align-items: center;
 }
 
 .tile:hover {
@@ -207,6 +210,11 @@ main > div {
 .ship {
   border-radius: var(--border-radius);
   background-color: var(--fleet-ship-body);
+  display: grid;
+  grid-template-columns: subgrid;
+  grid-template-rows: subgrid;
+  align-items: center;
+  justify-items: center;
 }
 
 #carrier {
@@ -227,4 +235,33 @@ main > div {
 
 #destroyer {
   grid-column: span 2;
+}
+
+/* miss dot and boat dot style */
+.miss-dot, .boat-dot{
+  border-radius: 50%;
+  --_bg-color: var(--fleet-ship-body);
+  background-color: var(--_bg-color);
+  width: 50%;
+  aspect-ratio: 1/1;
+}
+
+.boat-dot {
+  --_bg-color: var(--fleet-ship-slot);
+  width:40%;
+}
+
+/* colors for each gameboard */
+#player .tile {
+  --_bg-color: var(--fleet-cell-bg);
+  --_bg-color-on-hover: var(--fleet-miss-dot);
+}
+
+
+#player h2 {
+  --_bg-color: var(--fleet-header-bg);
+}
+
+#player .miss-dot {
+  --_bg-color: var(--fleet-miss-dot);
 }
