@@ -27,7 +27,7 @@
   /* Tablero: Oponente (Opponent) */
   --opponent-header-bg: #6b768c; /* Gris pizarra del encabezado "OPPONENT" */
   --opponent-cell-bg: #eff1f3; /* Gris muy claro de las celdas ocultas del enemigo */
-  --opponent-miss-dot: #868e96; /* Gris medio de los disparos fallidos al enemigo */
+  --opponent-miss-dot: #3a424d; /* Gris medio de los disparos fallidos al enemigo */
   --opponent-hit-dot: #ff004d; /* Rojo/fucsia de los impactos acertados (y barcos hundidos en Graveyard) */
 
   /* Tipografía e iconos */
@@ -204,6 +204,7 @@ main > div {
   color: var(--text-secondary);
   font-weight: 500;
   font-size: var(--text-size-base);
+  transition: var(--transition-time);
 }
 
 /* ship styles */
@@ -237,8 +238,8 @@ main > div {
   grid-column: span 2;
 }
 
-/* miss dot and boat dot style */
-.miss-dot, .boat-dot{
+/* miss dot, hit dot and boat dot style */
+.miss-dot, .boat-dot, .hit-dot{
   border-radius: 50%;
   --_bg-color: var(--fleet-ship-body);
   background-color: var(--_bg-color);
@@ -249,6 +250,10 @@ main > div {
 .boat-dot {
   --_bg-color: var(--fleet-ship-slot);
   width:40%;
+}
+
+.hit-dot {
+  --_bg-color: var(--opponent-hit-dot)
 }
 
 /* colors for each gameboard */
@@ -264,4 +269,20 @@ main > div {
 
 #player .miss-dot {
   --_bg-color: var(--fleet-miss-dot);
+}
+
+/* colors for opponent */
+
+#opponent h2 {
+  --_bg-color: var(--opponent-miss-dot);
+}
+
+#opponent .miss-dot {
+  --_bg-color: var(--opponent-miss-dot);
+}
+
+/* opponent sinked ship style*/
+#opponent .sinked-ship {
+  text-decoration: line-through;
+  color: var(--opponent-hit-dot);
 }
