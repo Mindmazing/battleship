@@ -9,6 +9,7 @@ export const GameDom = (()=>{
     const destroyerDOM = document.querySelector("#destroyer");
     const carrierDOM = document.querySelector("#carrier");
     const submarineDOM = document.querySelector("#submarine");
+    const ships = [cruiserDOM, battleshipDOM, destroyerDOM, carrierDOM, submarineDOM]
 
     // Ships shipyard container
     const shipyardContainerDOM = document.querySelector(".ships");
@@ -60,19 +61,31 @@ export const GameDom = (()=>{
     }
     
     // functions to move ships and place in board
-    // const enableShipPlacement = () => {
-    //     battleshipDOM.addEventListener((event) => {
-    //         event.
-    //     });
-    // }
+    
     // functions to enable or disable ship movement
+    const enableShipPlacement = () => {
+        // make each ship element dragabble
+        ships.forEach(ship => {
+            ship.setAttribute("draggable", "true");
+            // Add drag event listener
+        })
+    }
 
+
+    const disableShipPlacement = () => {
+        ships.forEach(ship => {
+            ship.removeAttribute("draggable");
+            // remove drag event listener
+        })
+    }
     
     return {
         renderGameBoard,
         clearGameBoard,
         createHitDot,
         createMissDot,
-        shipsInShipyard
+        shipsInShipyard,
+        enableShipPlacement,
+        disableShipPlacement
     }
 })();
