@@ -2,7 +2,8 @@ export const GameDom = (()=>{
     // Game board elements
     const playerBoardDOM = document.querySelector("#player .board-tiles");
     const opponentBoardDOM = document.querySelector("#opponent .board-tiles"); 
-    
+    let playerTilesDOM;
+
     // Ship elements
     const cruiserDOM = document.querySelector("#cruiser");
     const battleshipDOM = document.querySelector("#battleship");
@@ -34,6 +35,9 @@ export const GameDom = (()=>{
     const renderGameBoard = () => {
         renderBoardTiles(playerBoardDOM);
         renderBoardTiles(opponentBoardDOM);
+
+        // select created tiles for later
+        playerTilesDOM = playerBoardDOM.querySelectorAll(".tile");
     }
 
     // functions to create miss and hit dots
@@ -50,6 +54,8 @@ export const GameDom = (()=>{
     }
 
     // function to clear opponent and player board
+    let shipSelected, tilesSelected;
+
     const clearGameBoard = () => {
         opponentBoardDOM.innerHTML = "";
         playerBoardDOM.innerHTML = "";
@@ -61,13 +67,64 @@ export const GameDom = (()=>{
     }
     
     // functions to move ships and place in board
+    const startDragShip = (event) => {
+        // hide ship from shipyard
+        const ship = event.target;
+        shipSelected = ship;
+        ship.classList.add("dragging")
+    }
     
+    const endDragShip = (event) => {
+        const ship = event.target;
+        ship.classList.remove("dragging")
+    }
+
+    const dragEnterTarget = (event) => {
+        const tile = event.target;
+        // select tile to the right if ship orientation is horizontal
+        let shipLength = +shipSelected.getAttribute("ship-length")
+        let shipOrientation = shipSelected.getAttribute("orientation");
+
+        if (shipOrientation == "horizontal") {
+            tilesSelected = [tile];
+            let xCoor = +tile.getAttribute("x-coor");
+            let yCoor = +tile.getAttribute("y-coor");
+            for(let i = 1; i < shipLength; i++) {
+                let adjacentTile = playerBoardDOM
+                .querySelector(`[x-coor="${xCoor + i}"][y-coor="${yCoor}"]`)
+                console.log(adjacentTile);
+                if (adjacentTile === null) break;
+                tilesSelected.push(adjacentTile);
+            }
+        } else {
+
+        }
+
+        console.log(tilesSelected);
+        // add class to highlight selected tile
+        tile.classList.add("tile-selected");
+    }
+
+    const dragOutTArget = (event) => {
+        const tile = event.target;
+        // remove selected tile from target
+        tile.classList.remove("tile-selected");
+    }
+
     // functions to enable or disable ship movement
     const enableShipPlacement = () => {
         // make each ship element dragabble
         ships.forEach(ship => {
             ship.setAttribute("draggable", "true");
-            // Add drag event listener
+            // Add drag event listener to ship
+            ship.addEventListener("dragstart", startDragShip);
+            ship.addEventListener("dragend",endDragShip);
+        })
+        console.log(playerTilesDOM);
+        // event listener for player board
+        playerTilesDOM.forEach(tile => {
+            tile.addEventListener("dragenter", dragEnterTarget);
+            tile.addEventListener("dragleave", dragOutTArget);
         })
     }
 
@@ -86,6 +143,6 @@ export const GameDom = (()=>{
         createMissDot,
         shipsInShipyard,
         enableShipPlacement,
-        disableShipPlacement
+        disableShipPlacement,
     }
 })();

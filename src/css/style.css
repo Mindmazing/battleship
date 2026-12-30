@@ -263,6 +263,11 @@ main > div {
   --_bg-color-on-hover: var(--fleet-miss-dot);
 }
 
+/* class for selected tile */
+.tile-selected {
+  --_bg-color: var(--fleet-miss-dot) !important;
+}
+
 
 #player h2 {
   --_bg-color: var(--fleet-header-bg);
@@ -287,3 +292,10 @@ main > div {
   text-decoration: line-through;
   color: var(--opponent-hit-dot);
 }
+
+/* shipp drag style */
+.dragging {
+  opacity: 0.5;
+}
+
+/*  */
