@@ -54,8 +54,6 @@ export const GameDom = (()=>{
     }
 
     // function to clear opponent and player board
-    let shipSelected, tilesSelected;
-
     const clearGameBoard = () => {
         opponentBoardDOM.innerHTML = "";
         playerBoardDOM.innerHTML = "";
@@ -67,16 +65,28 @@ export const GameDom = (()=>{
     }
     
     // functions to move ships and place in board
+    let shipSelected, tilesSelected;
+    let dragging = false;
+
+
     const startDragShip = (event) => {
         // hide ship from shipyard
         const ship = event.target;
         shipSelected = ship;
+        dragging = true;
         ship.classList.add("dragging")
     }
     
     const endDragShip = (event) => {
         const ship = event.target;
         ship.classList.remove("dragging")
+        dragging = false;
+        ship.setAttribute("orientation", "horizontal");
+    }
+
+    const changeOrientation = (event) => {
+        let keyPress = event.key;
+        console.log(keyPress);
     }
 
     const dragEnterTarget = (event) => {
@@ -85,30 +95,33 @@ export const GameDom = (()=>{
         let shipLength = +shipSelected.getAttribute("ship-length")
         let shipOrientation = shipSelected.getAttribute("orientation");
 
-        if (shipOrientation == "horizontal") {
-            tilesSelected = [tile];
-            let xCoor = +tile.getAttribute("x-coor");
-            let yCoor = +tile.getAttribute("y-coor");
-            for(let i = 1; i < shipLength; i++) {
-                let adjacentTile = playerBoardDOM
-                .querySelector(`[x-coor="${xCoor + i}"][y-coor="${yCoor}"]`)
-                console.log(adjacentTile);
-                if (adjacentTile === null) break;
-                tilesSelected.push(adjacentTile);
-            }
-        } else {
+        tilesSelected = [tile];
+        let xCoor = +tile.getAttribute("x-coor");
+        let yCoor = +tile.getAttribute("y-coor");
+        for(let i = 1; i < shipLength; i++) {
+            let tileQueryCoordinates = shipOrientation === "horizontal"? 
+            `[x-coor="${xCoor + i}"][y-coor="${yCoor}"]`:
+            `[x-coor="${xCoor}"][y-coor="${yCoor + i}"]`
+            let adjacentTile = playerBoardDOM.querySelector(tileQueryCoordinates);
 
+            if (adjacentTile === null) break;
+            adjacentTile.classList.add("tile-selected");
+            tilesSelected.push(adjacentTile);
         }
+        
 
-        console.log(tilesSelected);
-        // add class to highlight selected tile
-        tile.classList.add("tile-selected");
+        // add class to highlight selected tiles
+        tilesSelected.forEach(tileSelected => {
+            tileSelected.classList.add("tile-selected");
+        })
+
     }
 
     const dragOutTArget = (event) => {
-        const tile = event.target;
-        // remove selected tile from target
-        tile.classList.remove("tile-selected");
+       // remove selected tile from target
+        playerTilesDOM.forEach(tileSelected => {
+            tileSelected.classList.remove("tile-selected");
+        })
     }
 
     // functions to enable or disable ship movement
@@ -118,6 +131,13 @@ export const GameDom = (()=>{
             ship.setAttribute("draggable", "true");
             // Add drag event listener to ship
             ship.addEventListener("dragstart", startDragShip);
+            ship.addEventListener("drag", (event) => {
+                event.preventDefault();
+                
+                if(event.ctrlKey) {
+                    console.log(event.target);
+                }
+            })
             ship.addEventListener("dragend",endDragShip);
         })
         console.log(playerTilesDOM);
@@ -125,8 +145,10 @@ export const GameDom = (()=>{
         playerTilesDOM.forEach(tile => {
             tile.addEventListener("dragenter", dragEnterTarget);
             tile.addEventListener("dragleave", dragOutTArget);
-        })
+        });
     }
+
+
 
 
     const disableShipPlacement = () => {
