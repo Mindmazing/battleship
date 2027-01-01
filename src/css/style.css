@@ -219,6 +219,10 @@ main > div {
   justify-items: center;
 }
 
+.ship-tile {
+  background-color: var(--fleet-ship-body) !important;
+}
+
 #carrier {
   grid-column: span 5;
 }
@@ -260,7 +264,7 @@ main > div {
 /* colors for each gameboard */
 #player .tile {
   --_bg-color: var(--fleet-cell-bg);
-  --_bg-color-on-hover: var(--fleet-miss-dot);
+  --_bg-color-on-hover: var(--fleet-cell-bg);
 }
 
 /* class for selected tile */
