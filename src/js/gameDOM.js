@@ -81,7 +81,8 @@ export const GameDom = (()=>{
 
     const dragEnterTarget = (event) => {
         const tile = event.target;
-
+        if (tile.classList.contains("boat-dot")) return;
+        
         tile.classList.add("tile-selected");
 
         // select tile to the right if ship orientation is horizontal
@@ -89,8 +90,10 @@ export const GameDom = (()=>{
         let shipOrientation = shipSelected.getAttribute("orientation");
 
         tilesSelected = [tile];
+
         let xCoor = +tile.getAttribute("x-coor");
         let yCoor = +tile.getAttribute("y-coor");
+
         for(let i = 1; i < shipLength; i++) {
             let tileQueryCoordinates = shipOrientation === "horizontal"? 
             `[x-coor="${xCoor + i}"][y-coor="${yCoor}"]`:
@@ -100,6 +103,8 @@ export const GameDom = (()=>{
             if (adjacentTile === null || adjacentTile.getAttribute("occupied") === "true") break;
             adjacentTile.classList.add("tile-selected");
             tilesSelected.push(adjacentTile);
+
+            console.log("valid-tile");
         }
         
     }
@@ -157,6 +162,25 @@ export const GameDom = (()=>{
             });
             tile.addEventListener("drop",shipDrop);
         });
+
+        // event listener to handle ship rotation
+        let shiftHeld = false;
+        document.addEventListener('dragover', (e) => {
+            e.preventDefault();
+
+            if(e.shiftKey) {
+                if (!shiftHeld) {
+                   if (shipSelected.getAttribute("orientation") === "horizontal") {
+                        shipSelected.setAttribute("orientation", "vertical");
+                    } else {
+                        shipSelected.setAttribute("orientation", "horizontal");
+                    }
+                    shiftHeld = true;
+                }
+            } else {
+                shiftHeld = false;
+            }
+        })
 
     }
 
